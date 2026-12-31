@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "enterprise-sso-ocr-pipeline-kit"
+version = "0.1.0"
+description = "Self-issued SAML 2.0 / OIDC / OAuth 2.0 On-Behalf-Of (OBO) protocol verification and pluggable OCR document ingestion with mandatory pre-AI PII redaction."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+  {name = "Jay Lois"}
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.scripts]
+sso-ocr-kit = "sso_ocr_kit.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
