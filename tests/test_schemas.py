@@ -13,17 +13,17 @@ def test_obo_exchange_request_validation() -> None:
         parent_subject="user@example.com",
         parent_scopes=["docs:read", "intake:write"],
         requested_scopes=["docs:read"],
-        target_service="shieldra-ocr",
+        target_service="safeintake-ocr",
         requested_ttl_seconds=300,
     )
-    assert req.target_service == "shieldra-ocr"
+    assert req.target_service == "safeintake-ocr"
 
     with pytest.raises(ValueError, match="requested_ttl_seconds"):
         OBOExchangeRequest(
             parent_subject="user@example.com",
             parent_scopes=["docs:read"],
             requested_scopes=["docs:read"],
-            target_service="shieldra-ocr",
+            target_service="safeintake-ocr",
             requested_ttl_seconds=7200,
         )
 
@@ -37,7 +37,7 @@ def test_saml_result_defaults_to_self_issued() -> None:
     res = SAMLValidationResult(
         valid=True,
         issuer="https://idp.example.local",
-        audience="https://wayline.lodeeka.com",
+        audience="https://concierge.example.local",
         subject_name_id="analyst@example.local",
         attributes={"role": "reviewer"},
     )

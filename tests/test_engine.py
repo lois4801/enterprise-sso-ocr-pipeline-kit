@@ -6,7 +6,7 @@ from sso_ocr_kit.sso import OAuth2OBOSimulator, OIDCVerifier, SAML2Validator
 def test_saml2_valid_and_expired_assertions() -> None:
     validator = SAML2Validator(
         expected_issuer="https://idp.example.local",
-        expected_audience="https://wayline.lodeeka.com",
+        expected_audience="https://concierge.example.local",
         signing_secret="test-saml-secret",
     )
     xml = validator.build_self_issued_assertion(
@@ -27,7 +27,7 @@ def test_saml2_valid_and_expired_assertions() -> None:
 def test_oidc_verifier_accepts_valid_and_rejects_tampered() -> None:
     verifier = OIDCVerifier(
         expected_issuer="https://idp.example.local",
-        expected_audience="wayline-web",
+        expected_audience="routeops-web",
         signing_secret="test-oidc-secret",
     )
     token = verifier.issue_token(
@@ -53,7 +53,7 @@ def test_oauth2_obo_enforces_least_privilege() -> None:
             parent_subject="user-42",
             parent_scopes=["docs:read", "intake:write"],
             requested_scopes=["docs:read"],
-            target_service="shieldra-ocr",
+            target_service="safeintake-ocr",
             requested_ttl_seconds=600,
         )
     )
@@ -66,7 +66,7 @@ def test_oauth2_obo_enforces_least_privilege() -> None:
             parent_subject="user-42",
             parent_scopes=["docs:read"],
             requested_scopes=["docs:read", "admin:delete"],
-            target_service="shieldra-ocr",
+            target_service="safeintake-ocr",
         )
     )
     assert denied.approved is False

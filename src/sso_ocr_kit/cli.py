@@ -16,7 +16,7 @@ from sso_ocr_kit.sso import OAuth2OBOSimulator, OIDCVerifier, SAML2Validator
 def run_sso_audit_demo() -> Dict[str, object]:
     """Run deterministic self-issued SAML 2.0, OIDC, and OAuth 2.0 OBO verification."""
     now = 1_700_000_000
-    saml = SAML2Validator("https://idp.example.local", "https://wayline.lodeeka.com", "demo-saml-key")
+    saml = SAML2Validator("https://idp.example.local", "https://concierge.example.local", "demo-saml-key")
     xml = saml.build_self_issued_assertion(
         subject_name_id="analyst@example.local",
         attributes={"role": "reviewer", "department": "operations"},
@@ -24,7 +24,7 @@ def run_sso_audit_demo() -> Dict[str, object]:
     )
     saml_res = saml.validate(xml, now_ts=now + 10)
 
-    oidc = OIDCVerifier("https://idp.example.local", "wayline-web", "demo-oidc-key")
+    oidc = OIDCVerifier("https://idp.example.local", "routeops-web", "demo-oidc-key")
     jwt_tok = oidc.issue_token(subject="analyst-01", scopes=["openid", "docs:read"], nonce="nonce-1", now_ts=now)
     oidc_res = oidc.verify(jwt_tok, expected_nonce="nonce-1", now_ts=now + 10)
 
@@ -34,7 +34,7 @@ def run_sso_audit_demo() -> Dict[str, object]:
             parent_subject="analyst-01",
             parent_scopes=["openid", "docs:read"],
             requested_scopes=["docs:read"],
-            target_service="shieldra-ocr",
+            target_service="safeintake-ocr",
             requested_ttl_seconds=300,
         )
     )
@@ -43,7 +43,7 @@ def run_sso_audit_demo() -> Dict[str, object]:
             parent_subject="analyst-01",
             parent_scopes=["docs:read"],
             requested_scopes=["docs:read", "admin:write"],
-            target_service="shieldra-ocr",
+            target_service="safeintake-ocr",
         )
     )
     return {
